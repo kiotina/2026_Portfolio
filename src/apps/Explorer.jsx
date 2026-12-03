@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { FileIcon } from '../lib/icons.jsx'
+import { FileIcon, fileKind } from '../lib/icons.jsx'
 
 // rank가 있으면 작은 숫자가 위로 (프로젝트 순서 정하기용)
 const byRank = (a, b) => (a.rank ?? 999) - (b.rank ?? 999)
@@ -28,7 +28,7 @@ export default function Explorer({ folder, onOpen }) {
               onDoubleClick={() => onOpen(f.id)}
               onKeyDown={(e) => e.key === 'Enter' && onOpen(f.id)}
             >
-              <td><FileIcon /> {f.name}</td>
+              <td><FileIcon kind={fileKind(f)} /> {f.name}</td>
               <td>{f.date}</td>
               <td>{f.type}</td>
               <td className="num">{f.size}</td>

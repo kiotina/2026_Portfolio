@@ -3,9 +3,10 @@ import { Window } from './WindowManager.jsx'
 import Taskbar from './Taskbar.jsx'
 import Explorer from '../apps/Explorer.jsx'
 import { openWith } from '../apps/index.jsx'
-import { FolderIcon } from '../lib/icons.jsx'
+import { FolderIcon, FileIcon, fileKind } from '../lib/icons.jsx'
 import { fs, findFile, findFolder } from '../lib/fs.js'
 import { setRoute } from '../lib/route.js'
+import { desktopSize } from '../lib/screen.js'
 
 let zCounter = 10
 
@@ -14,6 +15,22 @@ const ICON_GRID = 100
 function iconPosition(pos, i) {
   const [col, row] = pos || [0, i]
   return { left: 16 + col * ICON_GRID, top: 16 + row * ICON_GRID }
+}
+
+// 새 창은 지금 바탕화면 크기 기준 가운데에 뜬다. 여러 개면 24px씩 비켜서.
+// 화면이 작으면 창 크기도 화면 안에 들어가게 줄인다. (44px = 작업 표시줄)
+const TASKBAR = 44
+function placeWindow(width, height, i) {
+  const { w: W, h: full } = desktopSize()
+  const H = full - TASKBAR
+  const w = Math.min(width, W - 16)
+  const h = Math.min(height, H - 16)
+  return {
+    width: w,
+    height: h,
+    x: Math.max(8, Math.round((W - w) / 2) + i * 24),
+    y: Math.max(8, Math.round((H - h) / 2) + i * 24),
+  }
 }
 
 // 창 목록: 폴더 창은 key가 'dir:<폴더>', 파일 창은 'file:<폴더>/<파일>'
@@ -73,7 +90,7 @@ export default function Desktop({ initial, onQuickView, onLogout }) {
             onDoubleClick={() => openFolder(f.id)}
             onKeyDown={(e) => e.key === 'Enter' && openFolder(f.id)}
           >
-            <FolderIcon />
+            <FolderIcon badge={f.id} />
             <span>{f.name}</span>
           </button>
         ))}
@@ -84,11 +101,11 @@ export default function Desktop({ initial, onQuickView, onLogout }) {
         const file = w.fileId ? findFile(w.folderId, w.fileId) : null
         const common = { z: w.z, hidden: w.min, onFocus: () => focus(w.key), onClose: () => close(w.key), onMinimize: () => toggleMin(w.key) }
         return file ? (
-          <Window key={w.key} title={file.name} x={560 + i * 24} y={50 + i * 24} width={620} height={file.app === 'record' ? 280 : 540} {...common}>
+          <Window key={w.key} title={file.name} icon={<FileIcon kind={fileKind(file)} />} {...placeWindow(620, file.app === 'record' ? 280 : 540, i)} {...common}>
             {openWith(file)}
           </Window>
         ) : (
-          <Window key={w.key} title={`${folder.name} — 파일 탐색기`} x={340 + i * 24} y={40 + i * 24} width={640} height={420} {...common}>
+          <Window key={w.key} title={`${folder.name} — 파일 탐색기`} icon={<FolderIcon size={18} badge={folder.id} />} {...placeWindow(640, 420, i)} {...common}>
             <Explorer folder={folder} onOpen={(fileId) => openFile(folder.id, fileId)} />
           </Window>
         )

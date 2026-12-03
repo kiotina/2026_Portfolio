@@ -1,23 +1,102 @@
-/* ---------- 로그인 ---------- */
+/* ---------- 큰 화면: 모니터 크기 제한 (숫자는 src/lib/screen.js와 같이) ---------- */
+.stage, .stage-screen, .plain { height: 100%; }
+.stage { overflow: hidden; }
+.stage.is-framed {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  background: radial-gradient(ellipse at 50% 40%, #5f666c, #3c4248);
+}
+.stage.is-framed .stage-screen { flex: none; width: min(100%, 1280px); height: min(calc(100% - 56px), 800px); border-radius: 8px; box-shadow: 0 30px 70px rgba(0, 0, 0, 0.4); }
+/* 큰 화면에서는 포스트잇이 모니터 밖(벽 쪽)으로 삐져나와 보이게 잘라내지 않는다 */
+.stage.is-framed .monitor { border-radius: 10px; }
+.stage-stand { flex: none; position: relative; width: 88px; height: 56px; background: linear-gradient(90deg, #22252a, #2e3237 40%, #22252a); }
+.stage-stand::after { content: ''; position: absolute; left: 50%; bottom: 0; width: 290px; height: 14px; margin-left: -145px; border-radius: 50%; background: #2c3035; box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45); }
+.monitor-small { padding: 13px 13px 29px; }
+.monitor-small .monitor-led { bottom: 11px; }
+.monitor > .scaled { border-radius: 3px; }
+.scaled { position: relative; width: 100%; height: 100%; }
+.scaled-inner { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+
+/* ---------- 로그인 (꽉 찬 모니터 + 포스트잇) ---------- */
+.monitor { height: 100%; position: relative; container-type: size; padding: 16px 16px 36px; background: #1c1f23; }
+.monitor-led { position: absolute; left: 50%; bottom: 14px; width: 6px; height: 6px; margin-left: -3px; border-radius: 50%; background: #5fd38a; box-shadow: 0 0 6px #5fd38a; }
 .login {
-  height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center;
-  gap: 12px; background: var(--navy); color: #e9e4d4; position: relative;
+  height: 100%; position: relative; overflow: hidden; border-radius: 3px; color: #fff;
+  background: linear-gradient(rgba(6, 30, 34, 0.28), rgba(6, 30, 34, 0.28)), #0f7373;
+  box-shadow: inset 0 0 0 1px #000;
+  font-family: 'Segoe UI', 'Malgun Gothic', 'Apple SD Gothic Neo', system-ui, sans-serif;
 }
-.login-avatar { width: 96px; height: 96px; border-radius: 50%; background: var(--navy-2); display: grid; place-items: center; }
-.login-name { margin: 8px 0 0; font-size: 26px; }
-.login-sub { margin: 0; font-family: var(--mono); font-size: 12px; letter-spacing: 2px; color: #9aa6c8; }
-.login-request { margin: 4px 0 0; font-family: var(--mono); font-size: 13px; color: #f0d27a; }
-.login-form { display: flex; gap: 8px; margin-top: 10px; }
+.login-center { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; }
+.login-avatar { width: 96px; height: 96px; border-radius: 50%; overflow: hidden; background: #d8dde1; }
+.login-avatar svg { display: block; }
+.login-name { margin: 0; font-size: 24px; font-weight: 600; letter-spacing: 0.5px; }
+.login-request { margin: 0; font-size: 13px; color: #f3dc94; }
+.login-form { display: flex; margin-top: 6px; }
 .login-form input {
-  width: 240px; height: 44px; padding: 0 14px; border: 1px solid #3a4770; border-radius: 6px;
-  background: #0b1128; color: #e9e4d4; font-size: 16px;
+  width: 220px; height: 34px; padding: 0 10px; border: 2px solid rgba(255, 255, 255, 0.95); border-right: 0;
+  background: rgba(255, 255, 255, 0.9); color: #1f2330; font-size: 14px; outline: none;
 }
-.login-password { -webkit-text-security: disc; }
-.login-form input::placeholder { color: #5d6a91; }
-.login-form button { height: 44px; padding: 0 22px; border: 0; border-radius: 6px; background: #e9e4d4; color: var(--navy); font-weight: 700; }
-.login-hint { margin: 2px 0 0; font-family: var(--mono); font-size: 12px; color: #7d89ad; }
-.login-hint.is-error { color: #f08a7e; }
-.login-notice { position: absolute; bottom: 28px; margin: 0; text-align: center; font-family: var(--mono); font-size: 12px; line-height: 1.7; color: #7d89ad; }
+.login-password { -webkit-text-security: disc; letter-spacing: 2px; }
+.login-password::placeholder { letter-spacing: 0; }
+.login-form input::placeholder { color: #6b737b; }
+.login-form button {
+  width: 34px; height: 34px; display: grid; place-items: center; padding: 0;
+  border: 2px solid rgba(255, 255, 255, 0.95); background: rgba(255, 255, 255, 0.22); color: #fff;
+}
+.login-form button:hover { background: rgba(255, 255, 255, 0.35); }
+.login-hint { margin: 0; font-size: 12px; color: rgba(255, 255, 255, 0.8); }
+.login-hint.is-error { color: #ffd2c8; }
+.login-hint:empty { display: none; }
+.login-options { padding: 2px 4px; border: 0; background: none; color: rgba(255, 255, 255, 0.9); font-size: 12px; text-decoration: underline; text-underline-offset: 3px; }
+.login-options:hover { color: #fff; }
+.login-options-text { margin: 0; max-width: 300px; padding: 10px 14px; border-radius: 4px; background: rgba(0, 0, 0, 0.25); font-size: 12px; line-height: 1.6; text-align: center; }
+.login-welcome { margin: 8px 0 0; font-size: 28px; font-weight: 300; letter-spacing: 1px; }
+/* 윈도우 로그인 점 5개 빙글빙글 */
+.login-spinner { position: relative; width: 44px; height: 44px; }
+.login-spinner i { position: absolute; inset: 0; animation: login-spin 2.2s infinite; }
+.login-spinner i::before { content: ''; position: absolute; left: 50%; top: 0; width: 5px; height: 5px; margin-left: -2.5px; border-radius: 50%; background: #fff; }
+.login-spinner i:nth-child(2) { animation-delay: 0.12s; }
+.login-spinner i:nth-child(3) { animation-delay: 0.24s; }
+.login-spinner i:nth-child(4) { animation-delay: 0.36s; }
+.login-spinner i:nth-child(5) { animation-delay: 0.48s; }
+@keyframes login-spin {
+  0% { transform: rotate(0deg); opacity: 1; }
+  60% { transform: rotate(360deg); }
+  70% { transform: rotate(390deg); opacity: 0; }
+  100% { transform: rotate(390deg); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .login-spinner i { animation: none; } }
+.login-user { position: absolute; left: 16px; bottom: 16px; display: flex; align-items: center; gap: 10px; font-size: 13px; }
+.login-user-dot { width: 30px; height: 30px; border-radius: 50%; background: #d8dde1; }
+.login-tray { position: absolute; right: 18px; bottom: 20px; display: flex; align-items: center; gap: 18px; font-size: 13px; }
+.login-glare { position: absolute; left: -10%; top: -10%; width: 25%; height: 140%; background: rgba(255, 255, 255, 0.035); transform: rotate(28deg); pointer-events: none; }
+
+/* 이스터에그: 블루스크린 (모니터 화면 자리에 덮인다) */
+.bsod {
+  position: absolute; z-index: 1; inset: 16px 16px 36px; padding: 9% 12% 9% 17%; border-radius: 3px; cursor: default;
+  background: #0b6fbf; color: #fff; font-family: 'Segoe UI', 'Malgun Gothic', 'Apple SD Gothic Neo', system-ui, sans-serif;
+}
+.bsod p { margin: 0; max-width: 760px; }
+.bsod-face { font-size: clamp(80px, 11vw, 150px); line-height: 1; margin-bottom: 0.3em !important; }
+.bsod-text { font-size: clamp(18px, 1.8vw, 26px); line-height: 1.5; margin-bottom: 1.2em !important; }
+.bsod-small { font-size: clamp(12px, 1vw, 15px); line-height: 1.7; }
+.bsod-joke { margin-top: 2em !important; opacity: 0.75; }
+
+/* 포스트잇: 위치는 화면 비율(%), 크기는 --n(글자 크기) 기준 em. 로그인 화면 전체가 LOGIN_SCALE배로 줄어 보인다.
+   --n: 모니터 너비 기준(cqw)이라 화면이 커져도 모니터 대비 크기가 늘 같다. 모니터가 최대일 때 26px */
+.note {
+  --n: clamp(14px, 1.625cqw, 26px);
+  position: absolute; z-index: 2; margin: 0; padding: 0.85em 0.46em 0.38em; border: 0; text-align: left;
+  font-family: 'Nanum Pen Script', cursive; font-size: var(--n); line-height: 1.05; word-break: keep-all;
+  box-shadow: 0 0.23em 0.38em rgba(0, 0, 0, 0.3);
+}
+.note::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 0.54em; background: rgba(0, 0, 0, 0.05); }
+.note-yellow { z-index: 3; left: 80.25%; top: 17.9%; width: 7.04em; height: 5.88em; background: #f6e27a; color: #3a3520; transform: rotate(4deg); }
+.note-blue { left: 73.5%; top: 7%; width: 7.39em; height: 5.78em; font-size: calc(var(--n) * 0.885); padding-top: 0.78em; background: #bfe0f2; color: #1f3644; transform: rotate(-3deg); }
+.note-green { z-index: 1; left: 79%; top: 12.5%; width: 6.2em; height: 5.4em; background: #cde8a8; color: #2c3d1c; transform: rotate(-8deg); }
+.note-pink { left: 1.8%; top: 61.3%; width: 6.72em; height: 6.08em; font-size: calc(var(--n) * 0.96); background: #f7b9a6; color: #45261d; transform: rotate(-5deg); transition: transform 0.15s; }
+.note-pink:hover, .note-pink:focus-visible { transform: rotate(-2deg) scale(1.04); outline: none; }
+.note-drag { cursor: grab; user-select: none; touch-action: none; }
+.note-drag:active { cursor: grabbing; box-shadow: 0 0.45em 0.8em rgba(0, 0, 0, 0.35); }
 
 /* ---------- 바탕화면 ---------- */
 .desktop { height: 100%; position: relative; overflow: hidden; }
@@ -38,7 +117,9 @@
   height: 34px; flex-shrink: 0; display: flex; align-items: center; justify-content: space-between;
   padding-left: 12px; background: #fff; border-bottom: 1px solid var(--ui-line); cursor: grab; user-select: none; touch-action: none;
 }
-.window-title { font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.window-title { display: flex; align-items: center; gap: 6px; min-width: 0; font-size: 12px; }
+.window-title > span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.window-title svg { flex: none; }
 .window-buttons button { width: 44px; height: 34px; border: 0; background: none; color: var(--ui-text); font-size: 15px; }
 .window-buttons button:hover { background: #e8eaee; }
 .window-buttons button[aria-label='닫기']:hover { background: #d93a2b; color: #fff; }
