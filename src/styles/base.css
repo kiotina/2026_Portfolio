@@ -1,0 +1,24 @@
+/* 공통 색과 글꼴. 색을 바꾸고 싶으면 여기만 고치면 된다. */
+:root {
+  --navy: #0d1530;
+  --navy-2: #1b2547;
+  --paper: #fffdf6;
+  --ink: #262218;
+  --muted: #6b6352;
+  --red: #b3261e;
+  --blue: #2a4d8f;
+  --ui: #f4f5f7;
+  --ui-line: #e3e5ea;
+  --ui-text: #1f2330;
+  --select: #cce4f7;
+  --mono: 'Consolas', 'D2Coding', ui-monospace, monospace;
+  --sans: 'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html, body, #root { margin: 0; height: 100%; }
+body { font-family: var(--sans); color: var(--ui-text); background: var(--navy); }
+button { font: inherit; cursor: pointer; }
+a { color: var(--blue); }
+
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }

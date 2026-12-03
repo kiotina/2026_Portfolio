@@ -1,0 +1,71 @@
+/* ---------- 로그인 ---------- */
+.login {
+  height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 12px; background: var(--navy); color: #e9e4d4; position: relative;
+}
+.login-avatar { width: 96px; height: 96px; border-radius: 50%; background: var(--navy-2); display: grid; place-items: center; }
+.login-name { margin: 8px 0 0; font-size: 26px; }
+.login-sub { margin: 0; font-family: var(--mono); font-size: 12px; letter-spacing: 2px; color: #9aa6c8; }
+.login-request { margin: 4px 0 0; font-family: var(--mono); font-size: 13px; color: #f0d27a; }
+.login-form { display: flex; gap: 8px; margin-top: 10px; }
+.login-form input {
+  width: 240px; height: 44px; padding: 0 14px; border: 1px solid #3a4770; border-radius: 6px;
+  background: #0b1128; color: #e9e4d4; font-size: 16px;
+}
+.login-password { -webkit-text-security: disc; }
+.login-form input::placeholder { color: #5d6a91; }
+.login-form button { height: 44px; padding: 0 22px; border: 0; border-radius: 6px; background: #e9e4d4; color: var(--navy); font-weight: 700; }
+.login-hint { margin: 2px 0 0; font-family: var(--mono); font-size: 12px; color: #7d89ad; }
+.login-hint.is-error { color: #f08a7e; }
+.login-notice { position: absolute; bottom: 28px; margin: 0; text-align: center; font-family: var(--mono); font-size: 12px; line-height: 1.7; color: #7d89ad; }
+
+/* ---------- 바탕화면 ---------- */
+.desktop { height: 100%; position: relative; overflow: hidden; }
+.desktop-icons { position: absolute; inset: 0 0 44px 0; }
+.desktop-icon {
+  position: absolute; width: 92px; padding: 8px 4px; border: 1px solid transparent; border-radius: 4px; background: none;
+  display: flex; flex-direction: column; align-items: center; gap: 4px; color: #fff; font-size: 13px;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
+}
+.desktop-icon.is-selected, .desktop-icon:focus-visible { background: rgba(255, 255, 255, 0.18); border-color: rgba(255, 255, 255, 0.4); outline: none; }
+
+/* ---------- 창 ---------- */
+.window {
+  position: absolute; flex-direction: column; overflow: hidden; resize: both; min-width: 320px; min-height: 200px;
+  background: var(--ui); border: 1px solid #b9bfcc; border-radius: 8px; box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+}
+.window-bar {
+  height: 34px; flex-shrink: 0; display: flex; align-items: center; justify-content: space-between;
+  padding-left: 12px; background: #fff; border-bottom: 1px solid var(--ui-line); cursor: grab; user-select: none; touch-action: none;
+}
+.window-title { font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.window-buttons button { width: 44px; height: 34px; border: 0; background: none; color: var(--ui-text); font-size: 15px; }
+.window-buttons button:hover { background: #e8eaee; }
+.window-buttons button[aria-label='닫기']:hover { background: #d93a2b; color: #fff; }
+.window-body { flex: 1; overflow: auto; }
+
+/* ---------- 탐색기 ---------- */
+.explorer { min-height: 100%; display: flex; flex-direction: column; background: #fff; }
+.explorer-path { display: flex; align-items: center; gap: 10px; padding: 8px 12px; background: #f7f8fa; border-bottom: 1px solid var(--ui-line); font-size: 12px; }
+.explorer-arrows { color: #9aa0ad; letter-spacing: 6px; }
+.explorer-address { flex: 1; padding: 5px 10px; background: #fff; border: 1px solid #d5d8df; border-radius: 4px; }
+.explorer-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.explorer-table th { padding: 7px 12px; text-align: left; font-weight: 400; color: #4d5466; border-bottom: 1px solid var(--ui-line); }
+.explorer-table td { padding: 7px 12px; white-space: nowrap; }
+.explorer-table td:first-child svg { vertical-align: -3px; margin-right: 6px; }
+.explorer-table tr { cursor: default; }
+.explorer-table tbody tr:hover { background: #eef4fb; }
+.explorer-table tr.is-selected, .explorer-table tr:focus-visible { background: var(--select); outline: none; }
+.explorer-table .num { text-align: right; }
+.explorer-status { margin: auto 0 0; padding: 6px 12px; font-size: 12px; color: #5b6275; border-top: 1px solid var(--ui-line); }
+
+/* ---------- 작업 표시줄 ---------- */
+.taskbar {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 44px; display: flex; align-items: center; gap: 8px;
+  padding: 0 10px; background: rgba(11, 17, 40, 0.92); color: #dfe3ee; font-size: 12px; z-index: 9999;
+}
+.taskbar button { height: 32px; padding: 0 12px; border: 1px solid #3a4770; border-radius: 4px; background: #14204a; color: #e9e4d4; font-size: 12px; }
+.taskbar-windows { flex: 1; display: flex; gap: 6px; overflow: hidden; }
+.taskbar-windows button { max-width: 200px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; opacity: 0.6; }
+.taskbar-windows button.is-active { opacity: 1; border-color: #7d89ad; }
+.taskbar-clock { display: flex; flex-direction: column; align-items: flex-end; font-family: var(--mono); line-height: 1.3; }

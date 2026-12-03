@@ -1,0 +1,287 @@
+{
+  "owner": "최수민",
+  "wallpaper": "#0f7373",
+  "folders": [
+    {
+      "id": "profile",
+      "name": "프로필",
+      "pos": [0, 0],
+      "open": "profile",
+      "files": [
+        {
+          "id": "profile",
+          "name": "수사관_프로필.case",
+          "type": "CASE 파일",
+          "size": "12KB",
+          "date": "2026.12",
+          "app": "doc",
+          "src": "profile.md"
+        }
+      ]
+    },
+    {
+      "id": "projects",
+      "name": "프로젝트",
+      "pos": [0, 1],
+      "files": [
+        {
+          "id": "case-261203",
+          "rank": 1,
+          "name": "CASE-261203_딥보이스탐지.case",
+          "type": "CASE 파일",
+          "size": "48KB",
+          "date": "2026.12",
+          "app": "report",
+          "src": "cases/case-261203.md",
+          "report": {
+            "no": "CASE-261203",
+            "kind": "졸업프로젝트 PBL Ⅱ",
+            "title": "실제 음성만으로 학습한 딥보이스 탐지",
+            "stamp": "사건 종결",
+            "meta": [
+              [
+                "기간",
+                "2026 2학기"
+              ],
+              [
+                "인원",
+                "4인"
+              ],
+              [
+                "역할",
+                "팀장 · 모델 개발"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "case-250810",
+          "rank": 2,
+          "name": "CASE-250810_불법서버재구성.case",
+          "type": "CASE 파일",
+          "size": "36KB",
+          "date": "2025.08",
+          "app": "report",
+          "src": "cases/case-250810.md",
+          "report": {
+            "no": "CASE-250810",
+            "kind": "화이트햇 스쿨 3기 · 경찰청 멘토링",
+            "title": "압수된 불법 서버 재구성 방안 연구",
+            "stamp": "사건 종결",
+            "meta": [
+              [
+                "기간",
+                "2025.05–08"
+              ],
+              [
+                "인원",
+                "8인"
+              ],
+              [
+                "역할",
+                "윈도우 파트 · Docker 재구성"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "case-260403",
+          "rank": 3,
+          "name": "CASE-260403_eBPF탐지솔루션.case",
+          "type": "CASE 파일",
+          "size": "41KB",
+          "date": "2026.04",
+          "app": "report",
+          "src": "cases/case-260403.md",
+          "report": {
+            "no": "CASE-260403",
+            "kind": "구름 딥다이브 15기 파이널",
+            "title": "eBPF 기반 실시간 탐지 및 대응 솔루션",
+            "stamp": "종결 · 우수상",
+            "meta": [
+              [
+                "기간",
+                "2026.02–04"
+              ],
+              [
+                "인원",
+                "5인"
+              ],
+              [
+                "역할",
+                "분석 서버"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "timeline",
+      "name": "타임라인",
+      "pos": [0, 2],
+      "open": "log",
+      "files": [
+        {
+          "id": "log",
+          "name": "수사일지.log",
+          "type": "로그 파일",
+          "size": "4KB",
+          "date": "2026.12",
+          "app": "log",
+          "entries": [
+            {
+              "date": "2023.03",
+              "title": "서울여대 디지털미디어학과 입학",
+              "desc": ""
+            },
+            {
+              "date": "2024",
+              "title": "정보보호학과 복수전공 시작",
+              "desc": ""
+            },
+            {
+              "date": "2025.03–08",
+              "title": "휴학 · 화이트햇 스쿨 3기",
+              "desc": "압수된 불법 서버 재구성 방안 연구"
+            },
+            {
+              "date": "2025.09–2026.04",
+              "title": "구름 딥다이브 정보보호과정 15기",
+              "desc": "eBPF 기반 실시간 탐지 및 대응 솔루션"
+            },
+            {
+              "date": "2026.03–",
+              "title": "복학 · 포렌식 소학회 SWUFORCE 7기",
+              "desc": ""
+            },
+            {
+              "date": "2026.09–12",
+              "title": "졸업프로젝트 PBL Ⅱ",
+              "desc": "실제 음성만으로 학습한 딥보이스 탐지"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "awards",
+      "name": "수상 내역",
+      "pos": [1, 0],
+      "files": [
+        {
+          "id": "a3",
+          "name": "디지털범인을찾아라 제11회_장려상.pdf",
+          "type": "PDF 문서",
+          "size": "305KB",
+          "date": "2025",
+          "app": "record",
+          "title": "제11회 디지털 범인을 찾아라 장려상",
+          "desc": "디지털 포렌식 사건 분석 대회"
+        },
+        {
+          "id": "a2",
+          "name": "딥다이브_우수상.pdf",
+          "type": "PDF 문서",
+          "size": "298KB",
+          "date": "2026.04",
+          "app": "record",
+          "title": "구름 딥다이브 정보보호과정 파이널 우수상",
+          "desc": "주식회사 구름 · eBPF 탐지 솔루션"
+        },
+        {
+          "id": "a1",
+          "name": "GURU2_해커톤_장려상.pdf",
+          "type": "PDF 문서",
+          "size": "312KB",
+          "date": "2026.08",
+          "app": "record",
+          "title": "GURU2 해커톤(Android) 장려상",
+          "desc": "서울여자대학교 미래산업융합대학"
+        }
+      ]
+    },
+    {
+      "id": "acts",
+      "name": "대외활동",
+      "pos": [1, 1],
+      "files": [
+        {
+          "id": "b5",
+          "name": "화이트햇스쿨_3기.txt",
+          "type": "텍스트 문서",
+          "size": "2KB",
+          "date": "2025.03–08",
+          "app": "record",
+          "title": "화이트햇 스쿨 3기 수료",
+          "desc": "KITRI 정보보안 인재 양성 과정 · 압수된 불법 서버 재구성 연구"
+        },
+        {
+          "id": "b4",
+          "name": "구름딥다이브_15기.txt",
+          "type": "텍스트 문서",
+          "size": "2KB",
+          "date": "2025.09–2026.04",
+          "app": "record",
+          "title": "구름 딥다이브 정보보호과정 15기 수료",
+          "desc": "주식회사 구름"
+        },
+        {
+          "id": "b3",
+          "name": "SWUFORCE_7기.txt",
+          "type": "텍스트 문서",
+          "size": "2KB",
+          "date": "2026.03–",
+          "app": "record",
+          "title": "서울여대 포렌식 소학회 SWUFORCE 7기",
+          "desc": ""
+        },
+        {
+          "id": "b2",
+          "name": "부산핵시움_본선.txt",
+          "type": "텍스트 문서",
+          "size": "2KB",
+          "date": "2026.06–",
+          "app": "record",
+          "title": "부산 핵시움 본선 진출",
+          "desc": "진행 중"
+        },
+        {
+          "id": "b1",
+          "name": "디지털범인을찾아라 제12회_참가.txt",
+          "type": "텍스트 문서",
+          "size": "2KB",
+          "date": "2026.10",
+          "app": "record",
+          "title": "제12회 디지털 범인을 찾아라 참가",
+          "desc": "디지털 포렌식 사건 분석 대회"
+        }
+      ]
+    },
+    {
+      "id": "links",
+      "name": "링크",
+      "pos": [1, 2],
+      "files": [
+        {
+          "id": "blog",
+          "name": "블로그.url",
+          "type": "인터넷 바로 가기",
+          "size": "1KB",
+          "date": "-",
+          "app": "link",
+          "url": "https://echome.tistory.com"
+        },
+        {
+          "id": "github",
+          "name": "GitHub.url",
+          "type": "인터넷 바로 가기",
+          "size": "1KB",
+          "date": "-",
+          "app": "link",
+          "url": "https://github.com/"
+        }
+      ]
+    }
+  ]
+}
