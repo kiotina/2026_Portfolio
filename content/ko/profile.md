@@ -5,7 +5,7 @@
 | 성명 | 최수민 |
 | 소속 | 서울여자대학교 디지털미디어학과 (정보보호학과 복수전공) |
 | 블로그 | [echome.tistory.com](https://echome.tistory.com) |
-| 연락처 | [sumin.c@swu.ac.kr] |
+| 연락처 | sumin.c@swu.ac.kr |
 
 ## 관심 분야
 
